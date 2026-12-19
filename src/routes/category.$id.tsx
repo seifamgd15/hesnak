@@ -57,7 +57,7 @@ function CategoryPage() {
   return (
     <div className="space-y-4">
       <header className="flex items-center justify-between pt-2">
-        <Link to="/" aria-label="رجوع" className="flex h-12 w-12 items-center justify-center rounded-full">
+        <Link to="/" aria-label="رجوع" className="flex h-12 w-12 items-center justify-center rounded-full border bg-card">
           <ChevronRight className="h-6 w-6" />
         </Link>
         <h1 className="text-lg font-bold">
@@ -79,7 +79,7 @@ function CategoryPage() {
         <div className="h-full rounded-full bg-gold transition-all duration-500" style={{ width: `${(completed / items.length) * 100}%` }} />
       </div>
 
-      <article key={z.id} className="animate-zikr rounded-3xl border bg-card p-5 shadow-soft">
+      <article key={z.id} className="animate-zikr rounded-[1.75rem] border bg-card p-5 shadow-soft">
         <div className="mb-3 flex items-center justify-between">
           <CountBadge count={count} repeat={z.repeat} />
           <FavButton id={z.id} />
@@ -100,7 +100,7 @@ function CategoryPage() {
           <button
             onClick={tap}
             disabled={done}
-            className="min-h-14 flex-1 rounded-2xl bg-primary text-lg font-bold text-primary-foreground transition-transform active:scale-95 disabled:bg-success"
+            className="min-h-14 flex-1 rounded-2xl bg-primary text-lg font-bold text-primary-foreground transition-transform active:scale-95 disabled:bg-success disabled:text-primary-foreground"
           >
             {done ? "✓ تمّ" : "اضغط للعد"}
           </button>

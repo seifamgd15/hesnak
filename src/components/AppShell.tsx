@@ -39,21 +39,18 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-background">
-      <main className="mx-auto w-full max-w-2xl px-4 pt-safe pb-28">{children}</main>
-      <nav
-        aria-label="التنقل الرئيسي"
-        className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur pb-safe"
-      >
-        <ul className="mx-auto flex max-w-2xl justify-around">
+      <main className="mx-auto w-full max-w-2xl px-4 pt-safe pb-32">{children}</main>
+      <nav aria-label="التنقل الرئيسي" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-safe">
+        <ul className="pointer-events-auto mx-auto flex max-w-md items-center justify-between gap-1 rounded-3xl border bg-card/90 p-1.5 shadow-soft backdrop-blur-xl">
           {NAV.map(({ to, label, Icon }) => (
             <li key={to} className="flex-1">
               <Link
                 to={to}
                 activeOptions={{ exact: to === "/" }}
-                className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs text-muted-foreground transition-colors"
-                activeProps={{ className: "text-primary font-bold", "aria-current": "page" }}
+                className="group flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                activeProps={{ className: "bg-primary text-primary-foreground hover:text-primary-foreground", "aria-current": "page" }}
               >
-                <Icon className="h-6 w-6" aria-hidden />
+                <Icon className="h-5 w-5" aria-hidden />
                 {label}
               </Link>
             </li>

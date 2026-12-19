@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, ChevronLeft, Leaf, Moon, Target } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { actions, useAppState } from "@/lib/store";
 import { dateKey, daysUntilRamadan, isBeforeJourney, JOURNEY_START, journeyProgress, journeyWeek, RAMADAN_START, TASKS, WEEKS } from "@/lib/preparation";
 
@@ -18,10 +18,11 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat("ar-EG", { weekday: "
 
 function Preparation() {
   const { preparation } = useAppState();
-  const today = useMemo(() => new Date(), []);
+  const [today, setToday] = useState(() => new Date());
+  useEffect(() => setToday(new Date()), []);
   const todayKey = dateKey(today);
   const weekIndex = journeyWeek(today);
-  const week = WEEKS[weekIndex];
+  const week = WEEKS[weekIndex]!;
   const completedToday = preparation.history[todayKey] ?? [];
   const progressToday = Math.round((completedToday.filter((id) => week.taskIds.includes(id)).length / week.taskIds.length) * 100);
   const progressJourney = journeyProgress(preparation.history);
@@ -134,7 +135,7 @@ function Preparation() {
                       to="/category/$id"
                       params={{ id: task.categoryId! }}
                       search={{ i: 0 }}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-bold text-primary"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 rounded-lg bg-secondary px-3 py-1.5 text-xs font-bold text-primary"
                       onClick={(event) => event.stopPropagation()}
                     >
                       ابدأ ←

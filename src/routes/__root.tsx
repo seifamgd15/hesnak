@@ -8,7 +8,6 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect } from "react";
 
 import appCss from "../styles.css?url";
 import { AppShell } from "@/components/AppShell";
@@ -33,8 +32,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-  }, [error]);
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -60,7 +57,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "حصنك" },
       { name: "description", content: "أذكار الصباح والمساء وأذكار اليوم والليلة من حصن المسلم." },
-      { name: "theme-color", content: "#1f5f4f" },
+      { name: "theme-color", content: "#0e3b34" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "حصنك" },
       { property: "og:type", content: "website" },
@@ -75,28 +72,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap",
       },
     ],
   }),
   component: RootComponent,
-  notFoundNotFoundComponent: NotFoundComponent,
+  notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
-  // تفعيل تسجيل الـ Service Worker لضمان عمل التطبيق بدون إنترنت
-  useEffect(() => {
-    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch((err) => {
-          console.error("Service Worker registration failed: ", err);
-        });
-      });
-    }
-  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

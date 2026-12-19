@@ -59,7 +59,7 @@ export function journeyProgress(history: Record<string, string[]>) {
     const d = new Date(start.getTime() + i * 86400000);
     const key = dateKey(d);
     const week = journeyWeek(d);
-    const needed = WEEKS[week].taskIds;
+    const needed = WEEKS[week]!.taskIds;
     if (needed.every((id) => (history[key] ?? []).includes(id))) completedDays += 1;
   }
   return Math.round((completedDays / totalDays) * 100);

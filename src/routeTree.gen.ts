@@ -11,10 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FavoritesRouteImport } from './routes/favorites'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as TasbihRouteImport } from './routes/tasbih'
 import { Route as GardenRouteImport } from './routes/garden'
 import { Route as PreparationRouteImport } from './routes/preparation'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TasbihRouteImport } from './routes/tasbih'
 import { Route as CategoryIdRouteImport } from './routes/category.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -27,16 +27,6 @@ const FavoritesRoute = FavoritesRouteImport.update({
   path: '/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TasbihRoute = TasbihRouteImport.update({
-  id: '/tasbih',
-  path: '/tasbih',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GardenRoute = GardenRouteImport.update({
   id: '/garden',
   path: '/garden',
@@ -45,6 +35,16 @@ const GardenRoute = GardenRouteImport.update({
 const PreparationRoute = PreparationRouteImport.update({
   id: '/preparation',
   path: '/preparation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasbihRoute = TasbihRouteImport.update({
+  id: '/tasbih',
+  path: '/tasbih',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CategoryIdRoute = CategoryIdRouteImport.update({
@@ -56,47 +56,68 @@ const CategoryIdRoute = CategoryIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
-  '/settings': typeof SettingsRoute
-  '/tasbih': typeof TasbihRoute
   '/garden': typeof GardenRoute
   '/preparation': typeof PreparationRoute
+  '/settings': typeof SettingsRoute
+  '/tasbih': typeof TasbihRoute
   '/category/$id': typeof CategoryIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
-  '/settings': typeof SettingsRoute
-  '/tasbih': typeof TasbihRoute
   '/garden': typeof GardenRoute
   '/preparation': typeof PreparationRoute
+  '/settings': typeof SettingsRoute
+  '/tasbih': typeof TasbihRoute
   '/category/$id': typeof CategoryIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
-  '/settings': typeof SettingsRoute
-  '/tasbih': typeof TasbihRoute
   '/garden': typeof GardenRoute
   '/preparation': typeof PreparationRoute
+  '/settings': typeof SettingsRoute
+  '/tasbih': typeof TasbihRoute
   '/category/$id': typeof CategoryIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/favorites' | '/settings' | '/tasbih' | '/garden' | '/preparation' | '/category/$id'
+  fullPaths:
+    | '/'
+    | '/favorites'
+    | '/garden'
+    | '/preparation'
+    | '/settings'
+    | '/tasbih'
+    | '/category/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/favorites' | '/settings' | '/tasbih' | '/garden' | '/preparation' | '/category/$id'
+  to:
+    | '/'
+    | '/favorites'
+    | '/garden'
+    | '/preparation'
+    | '/settings'
+    | '/tasbih'
+    | '/category/$id'
   id:
-    '__root__' | '/' | '/favorites' | '/settings' | '/tasbih' | '/garden' | '/preparation' | '/category/$id'
+    | '__root__'
+    | '/'
+    | '/favorites'
+    | '/garden'
+    | '/preparation'
+    | '/settings'
+    | '/tasbih'
+    | '/category/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FavoritesRoute: typeof FavoritesRoute
-  SettingsRoute: typeof SettingsRoute
-  TasbihRoute: typeof TasbihRoute
   GardenRoute: typeof GardenRoute
   PreparationRoute: typeof PreparationRoute
+  SettingsRoute: typeof SettingsRoute
+  TasbihRoute: typeof TasbihRoute
   CategoryIdRoute: typeof CategoryIdRoute
 }
 
@@ -116,20 +137,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tasbih': {
-      id: '/tasbih'
-      path: '/tasbih'
-      fullPath: '/tasbih'
-      preLoaderRoute: typeof TasbihRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/garden': {
       id: '/garden'
       path: '/garden'
@@ -142,6 +149,20 @@ declare module '@tanstack/react-router' {
       path: '/preparation'
       fullPath: '/preparation'
       preLoaderRoute: typeof PreparationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasbih': {
+      id: '/tasbih'
+      path: '/tasbih'
+      fullPath: '/tasbih'
+      preLoaderRoute: typeof TasbihRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/category/$id': {
@@ -157,10 +178,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FavoritesRoute: FavoritesRoute,
-  SettingsRoute: SettingsRoute,
-  TasbihRoute: TasbihRoute,
   GardenRoute: GardenRoute,
   PreparationRoute: PreparationRoute,
+  SettingsRoute: SettingsRoute,
+  TasbihRoute: TasbihRoute,
   CategoryIdRoute: CategoryIdRoute,
 }
 export const routeTree = rootRouteImport

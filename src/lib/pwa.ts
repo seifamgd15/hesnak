@@ -1,4 +1,4 @@
-// تسجيل Service Worker — فقط في النسخة المنشورة، وليس في المعاينة
+// تسجيل Service Worker مع كشف التحديثات وإعادة التحميل تلقائياً عند وصول نسخة جديدة
 export async function registerSW() {
   if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
   const h = location.hostname;
@@ -18,13 +18,18 @@ export async function registerSW() {
 
   if (refused) {
     const regs = await navigator.serviceWorker.getRegistrations();
-    await Promise.all(
-      regs.filter((r) => r.active?.scriptURL.endsWith("/sw.js")).map((r) => r.unregister()),
-    );
+    await Promise.all(regs.map((r) => r.unregister()));
     return;
   }
+
   try {
-    await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+    const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
+    reg.update().catch(() => {});
+    // فحص التحديثات كل ساعة وعند الرجوع للتطبيق
+    setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") reg.update().catch(() => {});
+    });
   } catch {
     /* ignore */
   }
