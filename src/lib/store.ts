@@ -21,6 +21,9 @@ export type State = {
   tasbih: { count: number; total: number; target: number };
   lastNotified: Record<string, string>;
   garden: Record<string, number>;
+  preparation: {
+    history: Record<string, string[]>;
+  };
 };
 
 const today = () => new Date().toLocaleDateString("en-CA");
@@ -43,6 +46,7 @@ const DEFAULT: State = {
   tasbih: { count: 0, total: 0, target: 33 },
   lastNotified: {},
   garden: {},
+  preparation: { history: {} },
 };
 
 const KEY = "azkar-state-v1";
@@ -57,7 +61,7 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const p = JSON.parse(raw);
-      state = { ...DEFAULT, ...p, settings: { ...DEFAULT.settings, ...p.settings }, tasbih: { ...DEFAULT.tasbih, ...p.tasbih }, garden: { ...DEFAULT.garden, ...p.garden } };
+      state = { ...DEFAULT, ...p, settings: { ...DEFAULT.settings, ...p.settings }, tasbih: { ...DEFAULT.tasbih, ...p.tasbih }, garden: { ...DEFAULT.garden, ...p.garden }, preparation: { ...DEFAULT.preparation, ...p.preparation, history: { ...DEFAULT.preparation.history, ...(p.preparation?.history ?? {}) } } };
     }
   } catch {
     /* ignore */
@@ -108,6 +112,12 @@ export const actions = {
     })),
   setLast: (category: string, index: number) => setState((s) => ({ ...s, last: { category, index } })),
   setSettings: (p: Partial<Settings>) => setState((s) => ({ ...s, settings: { ...s.settings, ...p } })),
+  togglePreparationTask: (date: string, taskId: string) =>
+    setState((s) => {
+      const current = s.preparation.history[date] ?? [];
+      const next = current.includes(taskId) ? current.filter((id) => id !== taskId) : [...current, taskId];
+      return { ...s, preparation: { ...s.preparation, history: { ...s.preparation.history, [date]: next } } };
+    }),
 };
 
 export function vibrate(ms: number | number[] = 15) {

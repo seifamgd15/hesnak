@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { AZKAR, CATEGORIES, byCategory, getCategory } from "@/data/azkar";
 import { useAppState } from "@/lib/store";
 import { InstallBanner } from "@/components/InstallBanner";
-import { Sprout } from "lucide-react";
+import { daysUntilRamadan, journeyProgress, RAMADAN_START } from "@/lib/preparation";
+import { Moon, Sprout } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { progress, last } = useAppState();
+  const { progress, last, preparation } = useAppState();
   const [dayIdx, setDayIdx] = useState(0);
   useEffect(() => {
     const d = Math.floor(Date.now() / 86400000);
@@ -26,6 +27,7 @@ function Index() {
   }, []);
   const daily = AZKAR[dayIdx]!;
   const lastCat = last ? getCategory(last.category) : undefined;
+  const isRamadan = new Date() >= new Date(RAMADAN_START + "T00:00:00");
 
   return (
     <div className="space-y-5">
@@ -56,6 +58,19 @@ function Index() {
           <span className="text-sm text-primary">الذكر {last.index + 1} ←</span>
         </Link>
       )}
+
+      <Link to="/preparation" className="block overflow-hidden rounded-[2rem] bg-hero p-5 text-primary-foreground shadow-soft transition-transform active:scale-[0.99] dark:text-foreground">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold opacity-80">{isRamadan ? "رمضان بدأ 🌙" : `باقي على رمضان ${daysUntilRamadan()} يوم`}</p>
+            <h2 className="mt-1 text-xl font-bold">{isRamadan ? "🌙 ورد رمضان" : "🌙 رحلة الاستعداد لرمضان"}</h2>
+            <p className="mt-1 text-sm opacity-85">{isRamadan ? "حافظ على وردك اليومي طوال الشهر." : "ابنِ عاداتك الآن بخطوات بسيطة كل يوم."}</p>
+          </div>
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10"><Moon className="h-6 w-6" /></span>
+        </div>
+        <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-white" style={{ width: `${journeyProgress(preparation.history)}%` }} /></div>
+        <div className="mt-2 flex items-center justify-between text-xs opacity-80"><span>ورد اليوم + هدف الأسبوع</span><span>ابدأ الرحلة ←</span></div>
+      </Link>
 
       <Link to="/garden" className="flex items-center gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 shadow-soft transition-transform active:scale-[0.98] dark:border-emerald-900 dark:bg-emerald-950/40">
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-200"><Sprout className="h-8 w-8" /></span>
